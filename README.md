@@ -2,6 +2,8 @@
 
 A small, self-contained demo of dine-in ordering from a table QR code. It runs in a browser and uses sample menu items and browser-local storage. It does not connect to a restaurant, send orders to a kitchen, collect payment, or store data on a server.
 
+Menu images are remote Unsplash photos loaded by the browser. Image credits and source pages are listed in [IMAGE-CREDITS.md](IMAGE-CREDITS.md). The menu names and prices are illustrative; replace them and the sample photos with the restaurant's approved menu and its own images before presenting this as that restaurant's food.
+
 ## Show the demo
 
 Open `index.html` in a recent desktop or mobile browser. Use the **Guest view** to add sample items and place a demo order. Switch to **Staff view** to see the order appear and move it through the sample statuses. Data stays in that browser; **Reset demo** clears it.
