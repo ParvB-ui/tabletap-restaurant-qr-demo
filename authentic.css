@@ -1,0 +1,96 @@
+/* Straightforward sample-cafe styling for a more believable restaurant preview. */
+:root {
+  --ink: #292923;
+  --green: #315a43;
+  --green2: #315a43;
+  --lime: #e5eee4;
+  --paper: #fff;
+  --muted: #70736d;
+  --line: #e8e8e3;
+  --white: #fff;
+  --mono: "Segoe UI", Arial, sans-serif;
+  --sans: "Segoe UI", Arial, sans-serif;
+  --serif: "Segoe UI", Arial, sans-serif;
+}
+
+body { background: #fff; color: var(--ink); -webkit-font-smoothing: auto; }
+.topbar { height: 62px; padding: 0 max(22px, calc((100% - 1080px)/2)); background: #fff; }
+.brand { font-size: 18px; letter-spacing: 0; }
+.brand-mark { display: none; }
+.demo-tag { font-size: 12px; letter-spacing: 0; text-transform: none; color: #60645e; }
+.demo-tag span, .live-dot, .open-dot { background: #77936f; box-shadow: none; }
+.view-toggle { border-color: #d4d7d1; border-radius: 5px; padding: 8px 12px; color: #343831; font-size: 12px; }
+.notice { height: auto; min-height: 34px; padding: 7px 14px; background: #f3f5f1; color: #53584f; font: 12px "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+.notice span { color: #315a43; margin-right: 8px; font-weight: 600; }
+.hero { min-height: 0; padding: 42px max(22px, calc((100% - 1020px)/2)) 34px; background: #f8f8f5; }
+.hero-copy { max-width: 620px; }
+.eyebrow { font: 11px "Segoe UI", Arial, sans-serif; letter-spacing: .3px; color: #696e66; }
+.hero .eyebrow { color: #565d54; }
+.hero h1 { font: 600 clamp(30px, 4vw, 42px)/1.15 "Segoe UI", Arial, sans-serif; letter-spacing: -1px; margin: 12px 0 8px; color: #292923; }
+.hero h1 em { color: inherit; font-style: normal; }
+.hero-copy>p { margin: 0; max-width: 460px; font-size: 14px; line-height: 1.5; color: #666b64; }
+.hero-art, .hero-bottom { display: none; }
+.menu-section { max-width: 1080px; padding: 38px 24px 58px; }
+.section-heading h2, .orders-heading h2 { font: 600 25px/1.3 "Segoe UI", Arial, sans-serif; letter-spacing: 0; margin: 5px 0 0; }
+.menu-meta { font-size: 12px; color: #686d66; }
+.categories { gap: 24px; margin-top: 22px; border-color: var(--line); }
+.category { padding-bottom: 11px; color: #62665f; font-size: 13px; }
+.category span { font: 11px "Segoe UI", Arial, sans-serif; color: #83877f; }
+.category.active { border-bottom-width: 2px; }
+.menu-grid { gap: 14px; margin-top: 18px; }
+.menu-card { min-height: 138px; padding: 12px; gap: 14px; border: 1px solid #e8e8e3; border-radius: 6px; box-shadow: none; }
+.food-art { width: 112px; height: 112px; flex-basis: 112px; border-radius: 4px; }
+.food-art img { transition: none; }
+.menu-card:hover .food-art img { transform: none; }
+.food-info .food-type { font: 10px "Segoe UI", Arial, sans-serif; color: #6e746b; letter-spacing: .2px; }
+.food-info h3 { font: 600 16px/1.3 "Segoe UI", Arial, sans-serif; letter-spacing: 0; margin: 5px 0; }
+.food-info p { font-size: 12px; line-height: 1.45; color: #6c7069; max-width: 280px; margin-bottom: 9px; }
+.price { font: 600 14px "Segoe UI", Arial, sans-serif; color: #30352f; }
+.add-button { border: 1px solid #b9c7b6; background: #fff; color: #315a43; border-radius: 4px; padding: 7px 13px; font-size: 12px; font-weight: 600; }
+.add-button:hover { background: #f1f5ef; color: #315a43; }
+.guest-footer { padding: 18px max(22px, calc((100% - 1080px)/2)); color: #666b64; font: 12px "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+.guest-footer button { font: inherit; }
+.cart-bar { background: #315a43; border-radius: 6px; padding: 10px 12px 10px 16px; }
+.cart-bar button, .place-button { background: #fff; color: #315a43; border-radius: 4px; font-size: 12px; }
+.cart-dialog { border-radius: 7px; }
+.cart-dialog h2 { font: 600 27px "Segoe UI", Arial, sans-serif; }
+.cart-dialog h2 em { font-style: normal; }
+.cart-note { font-size: 12px; }
+.staff-view { max-width: 1080px; padding-top: 42px; }
+.staff-header { padding-bottom: 26px; }
+.staff-header h1 { font: 600 34px/1.2 "Segoe UI", Arial, sans-serif; letter-spacing: -.5px; margin: 8px 0; }
+.staff-header h1 em { font-style: normal; }
+.staff-header p { font-size: 13px; }
+.staff-date { font: 11px "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+.staff-date strong { font-size: 12px; }
+.stats-row { gap: 12px; margin: 18px 0 36px; }
+.stat-card { border-radius: 5px; padding: 15px; }
+.stat-card>span { font: 11px "Segoe UI", Arial, sans-serif; letter-spacing: 0; }
+.stat-card strong { font: 600 24px "Segoe UI", Arial, sans-serif; }
+.stat-card small { font-size: 11px; }
+.stat-note strong { font-size: 17px; }
+.orders-heading { margin-bottom: 14px; }
+.reset-button { border-radius: 4px; padding: 8px 11px; font-size: 12px; }
+.empty-orders { border-radius: 5px; }
+.empty-orders h3 { font: 600 18px "Segoe UI", Arial, sans-serif; }
+.empty-orders p { font-size: 12px; }
+.order-card { border-radius: 5px; }
+.order-bottom button { border-radius: 4px; padding: 9px 12px; font-size: 12px; }
+
+@media (max-width: 700px) {
+  .topbar { height: 58px; padding: 0 16px; }
+  .notice { font-size: 11px; }
+  .hero { min-height: 0; padding: 30px 18px 26px; }
+  .hero h1 { font-size: 32px; }
+  .hero-copy>p { font-size: 13px; }
+  .menu-section { padding: 30px 16px 46px; }
+  .section-heading h2 { font-size: 23px; }
+  .categories { gap: 18px; }
+  .menu-grid { grid-template-columns: 1fr; gap: 10px; }
+  .menu-card { min-height: 112px; padding: 9px; gap: 11px; }
+  .food-art { width: 90px; height: 90px; flex-basis: 90px; }
+  .food-info h3 { font-size: 14px; }
+  .food-info p { font-size: 11px; margin-bottom: 7px; }
+  .guest-footer { padding: 16px; font-size: 11px; }
+  .staff-header h1 { font-size: 30px; }
+}

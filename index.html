@@ -5,50 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123d35">
   <meta name="description" content="A browser-only prototype of QR ordering for dine-in tables.">
-  <title>TableTap — QR ordering demo</title>
+  <title>Sample Cafe — Table ordering preview</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="food-images.css">
+  <link rel="stylesheet" href="authentic.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="TableTap home"><span class="brand-mark">t</span><span>tabletap<span class="brand-dot">.</span></span></a>
-    <div class="demo-tag"><span></span> interactive demo</div>
+    <a class="brand" href="#home" aria-label="Sample Cafe home"><span>Sample Cafe</span></a>
+    <div class="demo-tag"><span></span> Sample menu</div>
     <button id="view-toggle" class="view-toggle" type="button" aria-label="Switch to staff view">Staff view <span>↗</span></button>
   </header>
 
-  <div class="notice"><span>DEMO MODE</span> Sample restaurant · Orders stay in this browser · No payment is taken</div>
+  <div class="notice"><span>PREVIEW</span> Sample menu and prices · Orders stay in this browser · No payment</div>
 
   <main id="guest-view">
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> GOOD FOOD, NO WAITING</div>
-        <h1>Your table.<br><em>Your pace.</em></h1>
-        <p>Browse the menu, place your order, and we’ll bring it to you. No app download needed.</p>
-        <div class="table-chip"><span class="table-icon">▦</span><span>YOU’RE AT</span><strong>TABLE 04</strong><span class="table-edit">Change</span></div>
+        <div class="eyebrow">SAMPLE CAFE · TABLE 04</div>
+        <h1>Order from<br>your table</h1>
+        <p>Choose your items below. Your order will appear with the café team.</p>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-plate"><div class="art-food">🥗</div></div><div class="art-leaf leaf-one">✳</div><div class="art-leaf leaf-two">✳</div><span class="art-label">MADE FRESH<br>JUST FOR YOU</span></div>
-      <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span>↓</span></div>
     </section>
 
     <section class="menu-section" id="menu">
-      <div class="section-heading"><div><div class="eyebrow">THE GOOD STUFF</div><h2>Our menu<span class="brand-dot">.</span></h2></div><div class="menu-meta"><span class="open-dot"></span> Open now <span class="meta-divider">·</span> 25–35 min</div></div>
+      <div class="section-heading"><div><div class="eyebrow">SAMPLE MENU</div><h2>Food & drinks</h2></div><div class="menu-meta">Prices shown in INR</div></div>
       <nav class="categories" aria-label="Menu categories"><button class="category active" data-category="All">All <span>06</span></button><button class="category" data-category="Mains">Mains <span>03</span></button><button class="category" data-category="Small plates">Small plates <span>02</span></button><button class="category" data-category="Drinks">Drinks <span>01</span></button></nav>
       <div id="menu-grid" class="menu-grid"></div>
     </section>
 
-    <footer class="guest-footer"><span>GOOD FOOD, GOOD COMPANY.</span><span>Sample ordering experience · <button id="footer-staff" type="button">Open staff view ↗</button></span></footer>
+    <footer class="guest-footer"><span>Sample ordering preview · No payment is taken</span><span><button id="footer-staff" type="button">Staff view</button></span></footer>
   </main>
 
   <main id="staff-view" class="staff-view hidden">
-    <section class="staff-header"><div><div class="eyebrow"><span class="live-dot"></span> RESTAURANT CONSOLE · DEMO</div><h1>Service <em>overview.</em></h1><p>New guest orders show here instantly in this browser.</p></div><div class="staff-date"><span class="open-dot"></span> DEMO SERVICE <strong>TABLE 04</strong></div></section>
-    <section class="stats-row" aria-label="Order summary"><div class="stat-card"><span>ACTIVE ORDERS</span><strong id="active-count">0</strong><small>in this demo</small></div><div class="stat-card"><span>NEEDS ACCEPTING</span><strong id="new-count">0</strong><small>new orders</small></div><div class="stat-card"><span>DEMO SALES</span><strong id="sales-total">₹0</strong><small>sample only · not collected</small></div><div class="stat-card stat-note"><span>DEMO LIMIT</span><strong>Local only</strong><small>No kitchen, POS, or payment connection</small></div></section>
-    <div class="orders-heading"><div><div class="eyebrow">LIVE IN THIS BROWSER</div><h2>Order queue<span class="brand-dot">.</span></h2></div><button id="reset-demo" class="reset-button" type="button">↻ Reset demo</button></div>
+    <section class="staff-header"><div><div class="eyebrow">SAMPLE CAFE · STAFF</div><h1>Orders</h1><p>Sample orders placed in this browser appear here.</p></div><div class="staff-date">PREVIEW<strong>TABLE 04</strong></div></section>
+    <section class="stats-row" aria-label="Order summary"><div class="stat-card"><span>ACTIVE ORDERS</span><strong id="active-count">0</strong><small>in this preview</small></div><div class="stat-card"><span>NEEDS ACCEPTING</span><strong id="new-count">0</strong><small>new orders</small></div><div class="stat-card"><span>SAMPLE ORDER VALUE</span><strong id="sales-total">₹0</strong><small>not payment collected</small></div><div class="stat-card stat-note"><span>PREVIEW ONLY</span><strong>Browser storage</strong><small>No kitchen, POS, or payment connection</small></div></section>
+    <div class="orders-heading"><div><div class="eyebrow">SAMPLE SERVICE</div><h2>Order queue</h2></div><button id="reset-demo" class="reset-button" type="button">Reset preview</button></div>
     <section id="order-list" class="order-list"></section>
   </main>
 
   <div id="cart-bar" class="cart-bar hidden"><div class="cart-summary"><span id="cart-count">0 items</span><strong id="cart-total">₹0</strong></div><button id="open-cart" type="button">Review order <span>→</span></button></div>
 
-  <dialog id="cart-dialog" class="cart-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div class="eyebrow">TABLE 04 · YOUR ORDER</div><h2>Almost <em>there.</em></h2><div id="cart-lines" class="cart-lines"></div><div class="cart-total-line"><span>Total</span><strong id="dialog-total">₹0</strong></div><p class="cart-note">This demo doesn’t take payment. Staff would confirm your order in a real restaurant.</p><button id="place-order" class="place-button" type="button">Place demo order <span>→</span></button></dialog>
+  <dialog id="cart-dialog" class="cart-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div class="eyebrow">TABLE 04 · SAMPLE CAFE</div><h2>Review your order</h2><div id="cart-lines" class="cart-lines"></div><div class="cart-total-line"><span>Total</span><strong id="dialog-total">₹0</strong></div><p class="cart-note">Preview only. No order is sent to a restaurant and no payment is taken.</p><button id="place-order" class="place-button" type="button">Place sample order <span>→</span></button></dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
